@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عيد ميلاد سعيد يا هاجر 🤍</title>
+  <style>
+    :root { --black:#080808; --white:#f8f6f2; --muted:#c9c5c1; --gold:#c7a77a; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--white); background:
+      radial-gradient(ellipse at 50% 0%, #292929 0%, #111 38%, #050505 80%);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif; overflow-x:hidden;
+    }
+    .wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px 16px; }
+    .card {
+      width:min(760px,100%); text-align:center; position:relative; padding:36px 22px 30px;
+      border:1px solid rgba(255,255,255,.18); border-radius:28px;
+      background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+      box-shadow:0 20px 70px rgba(0,0,0,.55); backdrop-filter: blur(7px);
+    }
+    .eyebrow { letter-spacing:3px; font-size:12px; color:var(--gold); margin-bottom:12px; }
+    h1 { font-size:clamp(36px,8vw,66px); margin:0; line-height:1.2; font-weight:800; }
+    h1 span { color:#fff; text-shadow:0 0 25px rgba(255,255,255,.16); }
+    .subtitle { color:var(--muted); font-size:clamp(15px,3.8vw,19px); margin:15px auto 24px; line-height:1.8; max-width:540px; }
+    .tulips { font-size:clamp(28px,6vw,42px); letter-spacing:8px; margin:18px 0; animation:sway 3s ease-in-out infinite; }
+    @keyframes sway { 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2deg)} }
+    .cake { font-size:76px; margin:8px 0 18px; filter:drop-shadow(0 8px 15px rgba(120,55,25,.25)); }
+    .buttons { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:20px; }
+    button {
+      border:1px solid rgba(255,255,255,.65); background:#f7f5f0; color:#080808;
+      border-radius:999px; padding:13px 22px; font-size:16px; font-weight:700; cursor:pointer;
+      transition:transform .2s, background .2s, color .2s; min-width:190px;
+    }
+    button:hover { transform:translateY(-3px); background:#111; color:#fff; }
+    button.secondary { background:transparent; color:#fff; border-color:rgba(255,255,255,.35); }
+    button.secondary:hover { background:#fff; color:#000; }
+    .hint { color:#aaa; font-size:12px; margin-top:15px; }
+    .message {
+      display:none; margin:25px auto 0; max-width:580px; padding:24px 20px;
+      border:1px solid rgba(199,167,122,.5); border-radius:20px;
+      background:rgba(0,0,0,.55); animation:appear .65s ease both;
+    }
+    .message.show { display:block; }
+    .message h2 { color:var(--gold); margin:0 0 14px; font-size:26px; }
+    .message p { font-size:clamp(17px,4vw,21px); line-height:2; margin:0; }
+    .signature { margin-top:15px; color:#ddd; }
+    @keyframes appear { from{opacity:0; transform:translateY(15px) scale(.97)} to{opacity:1; transform:none} }
+    .petal { position:fixed; top:-50px; z-index:20; pointer-events:none; font-size:24px;
+      animation:fall linear forwards; filter:drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+    @keyframes fall { to { transform:translate3d(var(--drift),110vh,0) rotate(720deg); opacity:.15; } }
+    footer { color:#777; font-size:12px; margin-top:26px; }
+    .small-note { color:#777; font-size:11px; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="eyebrow">A LITTLE SURPRISE MADE FOR YOU</div>
+      <h1>عيد ميلاد سعيد<br><span>يا هاجر 🤍</span></h1>
+      <p class="subtitle">اليوم مو يوم عادي… اليوم عيد ميلاد إنسانة مميزة جدًا 🌷</p>
+      <div class="tulips" aria-hidden="true">🌷 🤍 🌷</div>
+      <div class="cake" aria-label="كعكة شوكولا">🎂</div>
+      <div class="buttons">
+        <button id="musicBtn" type="button">♫ تشغيل الموسيقى</button>
+        <button id="messageBtn" class="secondary" type="button">اضغطي هنا يا هاجر 💌</button>
+      </div>
+      <div class="hint">شغّلي الأغنية، وبعدها افتحي رسالتك الخاصة ✨</div>
+      <section id="message" class="message" aria-live="polite">
+        <h2>رسالة من القلب 🤍</h2>
+        <p>كل عام وانتِ بألف خير هاجر وعقبال ما أشوفك رئيسة شركة مو موظفة ان شاءالله، وعقبال ما تحققي كل أحلامك و تعيشي الحياة الي بتحلمي فيها، أنتِ إنسان كثير حلو و انا كثير مبسوط اني عرفتك.</p>
+        <div class="signature">🌷 عيد ميلاد سعيد 🌷</div>
+      </section>
+      <footer>بكل الأمنيات الجميلة لكِ 🤍</footer>
+      <div class="small-note">إذا لم تبدأ الموسيقى، اضغطي زر التشغيل مرة أخرى.</div>
+    </section>
+  </main>
+
+  <audio id="song" preload="metadata" src="animals.mp3"></audio>
+  <script>
+    const song = document.getElementById('song');
+    const musicBtn = document.getElementById('musicBtn');
+    const messageBtn = document.getElementById('messageBtn');
+    const message = document.getElementById('message');
+
+    musicBtn.addEventListener('click', async () => {
+      if (song.paused) {
+        try {
+          await song.play();
+          musicBtn.textContent = 'Ⅱ إيقاف الموسيقى';
+        } catch (e) {
+          musicBtn.textContent = '♫ اضغطي للتشغيل مجددًا';
+        }
+      } else {
+        song.pause();
+        musicBtn.textContent = '♫ تشغيل الموسيقى';
+      }
+    });
+    song.addEventListener('ended', () => musicBtn.textContent = '♫ تشغيل الموسيقى');
+
+    messageBtn.addEventListener('click', () => {
+      message.classList.toggle('show');
+      messageBtn.textContent = message.classList.contains('show') ? 'إخفاء الرسالة 🤍' : 'اضغطي هنا يا هاجر 💌';
+      if (message.classList.contains('show')) showerTulips();
+    });
+
+    function showerTulips() {
+      for (let i = 0; i < 38; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        petal.textContent = Math.random() > 0.25 ? '🌷' : '🤍';
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.setProperty('--drift', (Math.random() * 220 - 110) + 'px');
+        petal.style.animationDuration = (4 + Math.random() * 5) + 's';
+        petal.style.animationDelay = (Math.random() * 1.8) + 's';
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 10500);
+      }
+    }
+  </script>
+</body>
+</html>
